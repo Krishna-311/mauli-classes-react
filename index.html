@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mauli Classes Portal</title>
+    <!-- React & ReactDOM CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX transformation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            min-height: 100vh;
+        }
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .message-box {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            transition: all 0.3s ease-in-out;
+        }
+        .message-success {
+            background-color: #10b981;
+        }
+        .message-error {
+            background-color: #ef4444;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 80rem;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+            background-color: white;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            transform: scale(1);
+            opacity: 1;
+        }
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            padding: 1rem;
+            background-color: #16a34a;
+            color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        @media (min-width: 768px) {
+            .header {
+                flex-direction: row;
+            }
+        }
+        .header-title {
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
+        @media (min-width: 768px) {
+            .header-title {
+                font-size: 2.25rem;
+                line-height: 2.5rem;
+                margin-bottom: 0;
+            }
+        }
+        .card {
+            background-color: #eff6ff;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .role-selection-card {
+            width: 100%;
+            max-width: 28rem;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+        .title {
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 1rem;
+        }
+        @media (min-width: 768px) {
+            .title {
+                font-size: 2.25rem;
+                line-height: 2.5rem;
+            }
+        }
+        .subtitle {
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+        .role-buttons {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .role-buttons {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+        .button {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        .button-blue {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .button-blue:hover {
+            background-color: #2563eb;
+        }
+        .button-green {
+            background-color: #10b981;
+            color: white;
+        }
+        .button-green:hover {
+            background-color: #059669;
+        }
+        .button-red {
+            background-color: #ef4444;
+            color: white;
+        }
+        .button-red:hover {
+            background-color: #dc2626;
+        }
+        .button-purple {
+            background-color: #9333ea;
+            color: white;
+        }
+        .button-purple:hover {
+            background-color: #7e22ce;
+        }
+        .button-full {
+            width: 100%;
+        }
+        .button-small {
+            padding: 0.5rem 1rem;
+        }
+        .dashboard-container {
+            width: 100%;
+        }
+        .dashboard-title {
+            text-align: center;
+            color: #166534;
+            margin-bottom: 1.5rem;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #bfdbfe;
+            padding-bottom: 0.5rem;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .input-field {
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+        }
+        .input-field:focus {
+            outline: 2px solid #3b82f6;
+            border-color: transparent;
+        }
+        .table-container {
+            margin-top: 1.5rem;
+            overflow-x: auto;
+        }
+        .data-table {
+            width: 100%;
+            table-layout: auto;
+            text-align: left;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            background-color: white;
+        }
+        .data-table th, .data-table td {
+            padding: 0.75rem;
+        }
+        .data-table thead {
+            background-color: #bfdbfe;
+        }
+        .data-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+        .data-table tbody tr:not(:last-child) {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .status-present {
+            font-weight: 600;
+            color: #16a34a;
+        }
+        .status-absent {
+            font-weight: 600;
+            color: #ef4444;
+        }
+        .attendance-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .attendance-controls {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+        .select-field {
+            flex: 1;
+        }
+        .sms-output {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+        }
+        .sms-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #374151;
+        }
+        .sms-text {
+            margin-top: 0.5rem;
+            color: #4b5563;
+            word-break: break-word;
+        }
+        .sms-copy-button {
+            margin-top: 1rem;
+        }
+        .child-info {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .child-info p {
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+        }
+        .child-info strong {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+
+        // Main App component
+        function App() {
+            const [role, setRole] = useState(null);
+            const [students, setStudents] = useState(() => {
+                const savedStudents = localStorage.getItem('students');
+                return savedStudents ? JSON.parse(savedStudents) : [
+                    { id: 'STU001', name: 'Krishna', parentMobile: '9876543210' },
+                    { id: 'STU002', name: 'Rohan', parentMobile: '9988776655' }
+                ];
+            });
+            const [attendanceRecords, setAttendanceRecords] = useState(() => {
+                const savedAttendance = localStorage.getItem('attendanceRecords');
+                return savedAttendance ? JSON.parse(savedAttendance) : [];
+            });
+            const [selectedStudentIdTeacher, setSelectedStudentIdTeacher] = useState('');
+            const [selectedStudentIdParent, setSelectedStudentIdParent] = useState('');
+            const [smsOutput, setSmsOutput] = useState({ text: '', show: false });
+            const [statusMessage, setStatusMessage] = useState({ text: '', isError: false, show: false });
+
+            // Save data to localStorage whenever it changes
+            useEffect(() => {
+                localStorage.setItem('students', JSON.stringify(students));
+            }, [students]);
+
+            useEffect(() => {
+                localStorage.setItem('attendanceRecords', JSON.stringify(attendanceRecords));
+            }, [attendanceRecords]);
+
+            // Helper function to show temporary status messages
+            const showMessage = (text, isError = false) => {
+                setStatusMessage({ text, isError, show: true });
+                setTimeout(() => {
+                    setStatusMessage({ text: '', isError: false, show: false });
+                }, 3000);
+            };
+
+            // Gemini API call function with error handling
+            const callGeminiAPI = async (prompt) => {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API call failed with status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || 'Error generating message. Please try again.';
+                } catch (error) {
+                    console.error('Error calling Gemini API:', error);
+                    return 'An error occurred. Please try again later.';
+                }
+            };
+
+            // Handler for adding a new student
+            const handleAddStudent = (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const newStudent = {
+                    id: formData.get('student-id'),
+                    name: formData.get('student-name'),
+                    parentMobile: formData.get('parent-mobile')
+                };
+
+                if (students.some(s => s.id === newStudent.id)) {
+                    showMessage('Student ID already exists!', true);
+                    return;
+                }
+
+                setStudents([...students, newStudent]);
+                e.target.reset();
+                showMessage('Student added successfully.');
+            };
+
+            // Handler for deleting a student
+            const handleDeleteStudent = (id) => {
+                setStudents(students.filter(student => student.id !== id));
+                setAttendanceRecords(attendanceRecords.filter(record => record.studentId !== id));
+                showMessage('Student deleted successfully.');
+            };
+
+            // Handler for marking attendance
+            const handleMarkAttendance = (status) => {
+                if (!selectedStudentIdTeacher) {
+                    showMessage('Please select a student.', true);
+                    return;
+                }
+
+                const today = new Date().toLocaleDateString();
+                const updatedAttendance = attendanceRecords.map(record =>
+                    record.studentId === selectedStudentIdTeacher && new Date(record.date).toLocaleDateString() === today
+                        ? { ...record, status }
+                        : record
+                );
+
+                if (!updatedAttendance.some(r => r.studentId === selectedStudentIdTeacher && new Date(r.date).toLocaleDateString() === today)) {
+                    updatedAttendance.push({
+                        studentId: selectedStudentIdTeacher,
+                        status,
+                        date: new Date().toISOString()
+                    });
+                }
+                setAttendanceRecords(updatedAttendance);
+                showMessage(`Attendance marked as ${status.toLowerCase()}.`);
+            };
+
+            // Handler for generating AI SMS
+            const handleGenerateSms = async (studentId, studentName) => {
+                const today = new Date().toLocaleDateString();
+                const prompt = `Generate a concise and professional SMS message for a teacher to send to a parent. The student, ${studentName}, ID: ${studentId}, was absent from class on ${today}. The message should politely inform the parent of the absence and request them to provide a reason.`;
+
+                // Show a loading state
+                setSmsOutput({ text: 'Generating...', show: true });
+
+                const smsText = await callGeminiAPI(prompt);
+                setSmsOutput({ text: smsText, show: true });
+            };
+
+            // Handler for copying SMS to clipboard
+            const handleCopySms = () => {
+                const textToCopy = smsOutput.text;
+                if (textToCopy) {
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        showMessage('SMS copied to clipboard!');
+                    }).catch(err => {
+                        console.error('Could not copy text: ', err);
+                        showMessage('Failed to copy SMS.', true);
+                    });
+                }
+            };
+
+            // Component for role selection view
+            const RoleSelection = () => (
+                <div className="card role-selection-card">
+                    <h2 className="title">Welcome to Mauli Classes</h2>
+                    <p className="subtitle">Please select your role to continue.</p>
+                    <div className="role-buttons">
+                        <button className="button button-blue" onClick={() => setRole('teacher')}>I am a Teacher</button>
+                        <button className="button button-green" onClick={() => setRole('parent')}>I am a Parent</button>
+                    </div>
+                </div>
+            );
+
+            // Component for teacher dashboard view
+            const TeacherDashboard = () => (
+                <main className="dashboard-container">
+                    <h2 className="title dashboard-title">Teacher Dashboard</h2>
+                    <div className="dashboard-grid">
+                        {/* Student Information Card */}
+                        <div className="card">
+                            <h3 className="section-title">Student Information</h3>
+                            <form onSubmit={handleAddStudent} className="form-container">
+                                <input type="text" name="student-name" placeholder="Student Name" required className="input-field" />
+                                <input type="text" name="student-id" placeholder="Student ID" required className="input-field" />
+                                <input type="tel" name="parent-mobile" placeholder="Parent's Mobile Number" required className="input-field" />
+                                <button type="submit" className="button button-full button-green">Add Student</button>
+                            </form>
+                            <div className="table-container">
+                                <table className="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Parent Mobile</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {students.map(student => (
+                                            <tr key={student.id}>
+                                                <td>{student.id}</td>
+                                                <td>{student.name}</td>
+                                                <td>{student.parentMobile}</td>
+                                                <td>
+                                                    <button onClick={() => handleDeleteStudent(student.id)} className="button button-small button-red">Delete</button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        {/* Attendance Management Card */}
+                        <div className="card">
+                            <h3 className="section-title">Attendance Management</h3>
+                            <div className="attendance-controls">
+                                <select value={selectedStudentIdTeacher} onChange={(e) => setSelectedStudentIdTeacher(e.target.value)} className="input-field select-field">
+                                    <option value="">Select a Student</option>
+                                    {students.map(student => (
+                                        <option key={student.id} value={student.id}>{student.name}</option>
+                                    ))}
+                                </select>
+                                <button onClick={() => handleMarkAttendance('Present')} className="button button-small button-blue">Mark Present</button>
+                                <button onClick={() => handleMarkAttendance('Absent')} className="button button-small button-red">Mark Absent</button>
+                            </div>
+                            <div className="table-container">
+                                <table className="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                            <th>AI Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {attendanceRecords.map((record, index) => {
+                                            const student = students.find(s => s.id === record.studentId);
+                                            const statusClass = record.status.toLowerCase() === 'present' ? 'status-present' : 'status-absent';
+                                            return student ? (
+                                                <tr key={index}>
+                                                    <td>{record.studentId}</td>
+                                                    <td>{student.name}</td>
+                                                    <td className={statusClass}>{record.status}</td>
+                                                    <td>{new Date(record.date).toLocaleDateString()}</td>
+                                                    <td>
+                                                        {record.status.toLowerCase() === 'absent' && (
+                                                            <button onClick={() => handleGenerateSms(record.studentId, student.name)} className="button button-small button-purple">✨ Generate SMS</button>
+                                                        )}
+                                                    </td>
+                                                </tr>
+                                            ) : null;
+                                        })}
+                                    </tbody>
+                                </table>
+                                {smsOutput.show && (
+                                    <div className="sms-output">
+                                        <h4 className="sms-title">Generated SMS:</h4>
+                                        <p className="sms-text">{smsOutput.text}</p>
+                                        <button onClick={handleCopySms} className="button button-green sms-copy-button">Copy SMS</button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            );
+
+            // Component for parent dashboard view
+            const ParentDashboard = () => {
+                const selectedStudent = students.find(s => s.id === selectedStudentIdParent);
+                const childAttendance = selectedStudent ? attendanceRecords.filter(r => r.studentId === selectedStudent.id) : [];
+
+                return (
+                    <main className="dashboard-container">
+                        <h2 className="title dashboard-title">Parent Dashboard</h2>
+                        <div className="dashboard-grid">
+                            {/* Child's Information Card */}
+                            <div className="card">
+                                <h3 className="section-title">Select a Student</h3>
+                                <select value={selectedStudentIdParent} onChange={(e) => setSelectedStudentIdParent(e.target.value)} className="input-field select-field">
+                                    <option value="">Select a Student</option>
+                                    {students.map(student => (
+                                        <option key={student.id} value={student.id}>{student.name}</option>
+                                    ))}
+                                </select>
+                                {selectedStudent && (
+                                    <div className="child-info">
+                                        <h4 className="child-info-title">My Child's Information</h4>
+                                        <p><strong>Name:</strong> {selectedStudent.name}</p>
+                                        <p><strong>Student ID:</strong> {selectedStudent.id}</p>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Child's Attendance Record Card */}
+                            <div className="card">
+                                <h3 className="section-title">My Child's Attendance Record</h3>
+                                <div className="table-container">
+                                    <table className="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {childAttendance.map((record, index) => {
+                                                const statusClass = record.status.toLowerCase() === 'present' ? 'status-present' : 'status-absent';
+                                                return (
+                                                    <tr key={index}>
+                                                        <td>{new Date(record.date).toLocaleDateString()}</td>
+                                                        <td className={statusClass}>{record.status}</td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                );
+            };
+
+            return (
+                <div className="app-container">
+                    {statusMessage.show && (
+                        <div className={`message-box ${statusMessage.isError ? 'message-error' : 'message-success'}`}>
+                            {statusMessage.text}
+                        </div>
+                    )}
+                    {!role ? (
+                        <RoleSelection />
+                    ) : (
+                        <div className="main-container">
+                            <header className="header">
+                                <h1 className="header-title">Mauli Classes</h1>
+                                <button onClick={() => setRole(null)} className="button button-red">Log Out</button>
+                            </header>
+                            {role === 'teacher' ? <TeacherDashboard /> : <ParentDashboard />}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+        root.render(<App />);
+    </script>
+</body>
+</html>
